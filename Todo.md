@@ -5,11 +5,16 @@ Ergonomics and usability improvements for `config/corne.keymap`, to work through
 ## 1. Fix Ctrl/Shift/Tab stacked on the same finger
 
 `TAB`, `LCTRL`, and `LSHFT` all sit in column 0 (left pinky) on every layer.
-This makes Shift+Tab, Ctrl+Tab, and Ctrl+Shift+X awkward or impossible, since two of the three keys needed are on the same finger.
-There is also no right-hand Shift, so left-hand keys can never be shifted comfortably.
+This makes Shift+Tab and Ctrl+Shift+X (e.g. kitty's Ctrl+Shift+Right for tab-switching) awkward or impossible, since Ctrl and Shift are two different keys on the same finger.
 
-Proposed fix: swap `ESC` (bottom-right corner) for `RSHFT`.
-Relocate `ESC` to the Lower or Raise layer (both have free `trans` slots), or bind it as a tap-Ctrl-for-Esc mod-morph.
+Rejected fix: swap `ESC` (bottom-right corner) for `RSHFT`.
+`ESC` and `'` share the same column (right pinky), so this would recreate the exact same same-finger problem for `Shift+'` (`"`), which is used constantly in neovim for register access (`"ayy`, `"+y`, `"0p`).
+
+Proposed fix: add `F` as a mod-tap key, tap sends `F`, hold sends Shift.
+The existing dedicated `LSHFT` key stays exactly as it is, unchanged, this only adds a second path to Shift.
+Deliberately left-hand only, do not mirror onto `J`, since `J` is vim's down-motion key and holding it for OS key-repeat (scrolling) would be silently swallowed by the mod-tap instead of repeating `j`.
+With Ctrl on the left pinky and Shift available via left index (hold-F), both mods can come from one hand while the other hand hits the letter or arrow, fixing Shift+Tab and Ctrl+Shift+X without touching the `'`/`;` column at all.
+Known remaining gap: plain Ctrl+Tab (no Shift) is still awkward, since Ctrl and Tab are both left pinky, that would need Ctrl to also move off the pinky (see #3).
 
 - [ ] Not started
 
